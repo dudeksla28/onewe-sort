@@ -1,0 +1,420 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="ja">
+<head>
+<meta http-equiv="Content-Style-Type" content="text/css">
+<meta http-equiv="Content-Script-Type" content="text/javascript">
+<title>원위 노래 취향 소트</title>
+<script type="text/javascript">
+<!--
+//*********************************************************
+//
+// ?価するメンバ?の名前のリスト
+//
+// この部分を変更して下さい。名前の削除・追加も可?です。
+// 名前を引用符(")で括り、コン?(,)で区切って下さい。
+// 但し、リストの最後にはコン?を入れてはいけません。
+//
+//*********************************************************
+var namMember = new Array(
+
+"<img src=> <br>LAST SONG</br>",
+"<img src=> <br>미쳤다 미쳤어 (Crazy good)</br>",
+"<img src=> <br>나의 계절 봄은 끝났다 (End of Spring)</br>",
+"<img src=> <br>Feeling Good (2019 ver.)</br>",
+"<img src=> <br>내가 처음 만져본 강아지 (Love Me)</br>",
+"<img src=> <br>모르겠다고(Q) (Feat. 화사)</br>",
+"<img src=> <br>야행성 (Regulus)</br>",
+"<img src=> <br>IF</br>",
+"<img src=> <br>공과 사 (0&4)</br>",
+"<img src=> <br>귀걸이가 나를 때리게 (Ring on my Ears)</br>",
+"<img src=> <br>다 추억 (Reminisce about All)</br>",
+"<img src=> <br>귀걸이가 나를 때리게 (Ring on my Ears) (Remix)</br>",
+"<img src=> <br>나의 계절 봄은 끝났다 (End of Spring) (Rock ver.)</br>",
+"<img src=> <br>소행성 (Parting)</br>",
+"<img src=> <br>TRAUMA (Aquarium)</br>",
+"<img src=> <br>기억 속 한 권의 책 (A book in memory)</br>",
+"<img src=> <br>기억 세탁소 (Eraser)</br>",
+"<img src=> <br>Intro : 우주선 (Intro : Spaceship)</br>",
+"<img src=> <br>비를 몰고 오는 소년 (Rain to Be)</br>",
+"<img src=> <br>AuRoRa</br>",
+"<img src=> <br>LOGO</br>",
+"<img src=> <br>로보트도 인간에게 감정을 느낀다 (A.I.)</br>",
+"<img src=> <br>베로니카의 섬 (Veronica)</br>",
+"<img src=> <br>천체 (COSMOS)</br>",
+"<img src=> <br>별 (STAR)</br>",
+"<img src=> <br>STAY</br>",
+"<img src=> <br>너의 우주는 (Universe_)</br>",
+"<img src=> <br>우물 속 작은 아이 (Envision_)</br>",
+"<img src=> <br>꿈속에서 놓친 너, 옅은 잠결에 흐르길 (Montage_)</br>",
+"<img src=> <br>시발점 (Trigger_)</br>",
+"<img src=> <br>궤도 (Orbit_)</br>",
+"<img src=> <br>선물할게요 (From_)</br>",
+"<img src=> <br>룸메이트 (Roommate)</br>",
+"<img src=> <br>별보다 빛나는 (Starlight) (2022 ver.)</br>",
+"<img src=> <br>기어이 또 (Still Here)</br>",
+"<img src=> <br>GRAVITY</br>",
+"<img src=> <br>SALTY BOY</br>",
+"<img src=> <br>동서남북 (Omnipresent)</br>",
+"<img src=> <br>추억의 소각장 (Beautiful Ashes)</br>",
+"<img src=> <br>Shoot It Out</br>",
+"<img src=> <br>한여름 밤 유성우 (Meteor Shower)</br>",
+"<img src=> <br>별 세는 너 (Count The Star)</br>",
+"<img src=> <br>Kiss in the Rain</br>",
+"<img src=> <br>다시 만나서 반가워 (Pleasant)</br>",
+"<img src=> <br>OFF ROAD</br>",
+"<img src=> <br>바다에 적신 햇무리 반지 (Solar Halo Ring)</br>",
+"<img src=> <br>유일한 사랑이니까 (A piece of you)</br>",
+"<img src=> <br>크리스마스는 이래야지 (WE X MAS)</br>",
+"<img src=> <br>ACTOR</br>",
+"<img src=> <br>Alice</br>",
+"<img src=> <br>별 헤는 밤 (The Starry Night)</br>",
+"<img src=> <br>악당은 영웅의 변신을 기다려준다 (EVILDOER)</br>",
+"<img src=> <br>일방통행 (一方通行:Traffic Love)</br>",
+"<img src=> <br>우연의 일치 (Coincidence)</br>",
+"<img src=> <br>순애 (純愛:Endless)</br>",
+"<img src=> <br>오래된 음악가의 추억 (Rise Again)</br>",
+"<img src=> <br>청천을 (靑天乙:Dreamcatcher)</br>",
+"<img src=> <br>눈이 부시게 (All the things i love)</br>",
+"<img src=> <br>사라지지 않는 기억이 있다면 (indelible)</br>",
+"<img src=> <br>검은 별 (Sole Star)</br>",
+"<img src=> <br>행운의 달 (Lucky 12)</br>",
+"<img src=> <br>미로 (MAZE)</br>",
+"<img src=> <br>미확인 비행체 (UFO)</br>",
+"<img src=> <br>숨바꼭질 (Hide & Seek)</br>",
+"<img src=> <br>흔적 (Trace)</br>",
+"<img src=> <br>너와 나, 그리고... (彫刻 : Diary)</br>",
+"<img src=> <br>비바람을 건너 (Beyond the storm)</br>",
+"<img src=> <br>관람차 (Ferris wheel)</br>",
+"<img src=> <br>좌표 (Coordinates)</br>",
+"<img src=> <br>나침반 (Compass)</br>",
+"<img src=> <br>ICARUS</br>",
+"<img src=> <br>FLY</br>",
+
+
+
+
+
+
+);
+//*********************************************************
+
+var lstMember = new Array();
+var parent = new Array();
+var equal = new Array();
+var rec = new Array();
+var cmp1,cmp2;
+var head1,head2;
+var nrec;
+
+var numQuestion;
+var totalSize;
+var finishSize;
+var finishFlag;
+
+//変数の初期化+++++++++++++++++++++++++++++++++++++++++++++
+function initList(){
+var n = 0;
+var mid;
+var i;
+
+//??トすべき配列
+lstMember[n] = new Array();
+for (i=0; i<namMember.length; i++) {
+lstMember[n][i] = i;
+}
+parent[n] = -1;
+totalSize = 0;
+n++;
+
+for (i=0; i<lstMember.length; i++) {
+//要素数が２以上なら２分割し、
+//分割された配列をlstMemberの最後に加える
+if(lstMember[i].length>=2) {
+mid = Math.ceil(lstMember[i].length/2);
+lstMember[n] = new Array();
+lstMember[n] = lstMember[i].slice(0,mid);
+totalSize += lstMember[n].length;
+parent[n] = i;
+n++;
+lstMember[n] = new Array();
+lstMember[n] = lstMember[i].slice(mid,lstMember[i].length);
+totalSize += lstMember[n].length;
+parent[n] = i;
+n++;
+}
+}
+
+//保存用配列
+for (i=0; i<namMember.length; i++) {
+rec[i] = 0;
+}
+nrec = 0;
+
+//引き分けの結果を保存するリスト
+//キ?：リンク始?の値
+// 値 ：リンク終?の値
+for (i=0; i<=namMember.length; i++) {
+equal[i] = -1;
+}
+
+cmp1 = lstMember.length-2;
+cmp2 = lstMember.length-1;
+head1 = 0;
+head2 = 0;
+numQuestion = 1;
+finishSize = 0;
+finishFlag = 0;
+}
+
+//リストの??ト+++++++++++++++++++++++++++++++++++++++++++
+//flag：比較結果
+//  -1：左を選択
+//   0：引き分け
+//   1：右を選択
+function sortList(flag){
+var i;
+var str;
+
+//recに保存
+if (flag<0) {
+rec[nrec] = lstMember[cmp1][head1];
+head1++;
+nrec++;
+finishSize++;
+while (equal[rec[nrec-1]]!=-1) {
+rec[nrec] = lstMember[cmp1][head1];
+head1++;
+nrec++;
+finishSize++;
+}
+}
+else if (flag>0) {
+rec[nrec] = lstMember[cmp2][head2];
+head2++;
+nrec++;
+finishSize++;
+while (equal[rec[nrec-1]]!=-1) {
+rec[nrec] = lstMember[cmp2][head2];
+head2++;
+nrec++;
+finishSize++;
+}
+}
+else {
+rec[nrec] = lstMember[cmp1][head1];
+head1++;
+nrec++;
+finishSize++;
+while (equal[rec[nrec-1]]!=-1) {
+rec[nrec] = lstMember[cmp1][head1];
+head1++;
+nrec++;
+finishSize++;
+}
+equal[rec[nrec-1]] = lstMember[cmp2][head2];
+rec[nrec] = lstMember[cmp2][head2];
+head2++;
+nrec++;
+finishSize++;
+while (equal[rec[nrec-1]]!=-1) {
+rec[nrec] = lstMember[cmp2][head2];
+head2++;
+nrec++;
+finishSize++;
+}
+}
+
+//片方のリストを走査し終えた後の処理
+if (head1<lstMember[cmp1].length && head2==lstMember[cmp2].length) {
+//リストcmp2が走査済 - リストcmp1の残りをコピ?
+while (head1<lstMember[cmp1].length){
+rec[nrec] = lstMember[cmp1][head1];
+head1++;
+nrec++;
+finishSize++;
+}
+}
+else if (head1==lstMember[cmp1].length && head2<lstMember[cmp2].length) {
+//リストcmp1が走査済 - リストcmp2の残りをコピ?
+while (head2<lstMember[cmp2].length){
+rec[nrec] = lstMember[cmp2][head2];
+head2++;
+nrec++;
+finishSize++;
+}
+}
+
+//両方のリストの最後に到達した場合は
+//親リストを更新する
+if (head1==lstMember[cmp1].length && head2==lstMember[cmp2].length) {
+for (i=0; i<lstMember[cmp1].length+lstMember[cmp2].length; i++) {
+lstMember[parent[cmp1]][i] = rec[i];
+}
+lstMember.pop();
+lstMember.pop();
+cmp1 = cmp1-2;
+cmp2 = cmp2-2;
+head1 = 0;
+head2 = 0;
+
+//新しい比較を行う前にrecを初期化
+if (head1==0 && head2==0) {
+for (i=0; i<namMember.length; i++) {
+rec[i] = 0;
+}
+nrec = 0;
+}
+}
+
+if (cmp1<0) {
+str = "Battle No."+(numQuestion-1)+"<br>"+Math.floor(finishSize*100/totalSize)+"% sorted.";
+document.getElementById("battleNumber").innerHTML = str;
+
+showResult();
+finishFlag = 1;
+}
+else {
+showImage();
+}
+}
+
+//結果の?示+++++++++++++++++++++++++++++++++++++++++++++++
+function showResult() {
+var ranking = 1;
+var sameRank = 1;
+var str = "";
+var i;
+
+str += "<table style=\"width:200px; font-size:12px; line-height:120%; margin-left:auto; margin-right:auto; border:1px solid #000; border-collapse:collapse\" align=\"center\">";
+str += "<tr><td style=\"color:#ffffff; background-color:#000; text-align:center;\">순위<\/td><td style=\"color:#ffffff; background-color:#000; text-align:center;\">이름<\/td><\/tr>";
+
+for (i=0; i<namMember.length; i++) {
+str += "<tr><td style=\"border:1px solid #000; text-align:right; padding-right:5px;\">"+ranking+"<\/td><td style=\"border:1px solid #000; padding-left:5px;\">"+namMember[lstMember[0][i]]+"<\/td><\/tr>";
+if (i<namMember.length-1) {
+if (equal[lstMember[0][i]]==lstMember[0][i+1]) {
+sameRank++;
+} else {
+ranking += sameRank;
+sameRank = 1;
+}
+}
+}
+str += "<\/table>";
+
+document.getElementById("resultField").innerHTML = str;
+}
+
+//比較する２つ要素の?示+++++++++++++++++++++++++++++++++++
+function showImage() {
+var str0 = "Battle No."+numQuestion+"<br>"+Math.floor(finishSize*100/totalSize)+"% sorted.";
+var str1 = ""+toNameFace(lstMember[cmp1][head1]);
+var str2 = ""+toNameFace(lstMember[cmp2][head2]);
+
+document.getElementById("battleNumber").innerHTML = str0;
+document.getElementById("leftField").innerHTML = str1;
+document.getElementById("rightField").innerHTML = str2;
+
+numQuestion++;
+}
+
+//数値を名前（顔文字）に変換+++++++++++++++++++++++++++++++
+function toNameFace(n){
+var str = namMember[n];
+
+//顔文字を追加する場合は以下のコメントアウトを外す
+//namMemberのインデックスと矛盾しないように注意
+/*
+str += "<br>────<br>";
+switch(n) {
+//case -1 はサンプルなので削除すること
+case -1: str+="（ ´∀｀）";break;
+default: str+=""+n;
+}
+*/
+return str;
+}
+//-->
+</script>
+<style type="text/css">
+<!--
+/**********************************************************
+
+ ?のス?イルを変更する場合はここを編集してください。
+
+**********************************************************/
+#mainTable{
+font-size: 12px;
+font-family: '돋움',sans-serif;
+text-align: center;
+vertical-align: middle;
+width: 410px;
+margin-left: auto;
+margin-right: auto;
+border-collapse: separate;
+border-spacing: 10px 5px;
+}
+#leftField{
+width: 120px;
+height: 150px;
+border: 1px solid #000;
+}
+#rightField{
+width: 120px;
+height: 150px;
+border: 1px solid #000;
+}
+.middleField{
+width: 120px;
+height: 70px;
+border: 1px solid #000;
+}
+//-->
+<!--
+A{
+  text-decoration : none;
+}
+-->
+<!--
+a:hover{color:#99ccff;}
+-->
+</style>
+<meta name="generator" content="Namo WebEditor(Trial)">
+<meta http-equiv="content-type" content="text/html; charset=utf-8"></head>
+
+<body text="#000000" bgcolor="#ffffff" link="#0099ff" vlink="#0099ff" alink="#0099ff">
+<table id="mainTable" align="center">
+<tr>
+        <td id="battleNumber" colspan="3" style="padding-bottom: 10px;">
+            <p>&nbsp;</p>
+        </td>
+</tr>
+<tr>
+<td id="leftField" onClick="if(finishFlag==0)sortList(-1);" rowspan="2">
+&nbsp;
+</td>
+<td class="middleField" onClick="if(finishFlag==0)sortList(0);">
+둘 다 좋다
+</td>
+<td id="rightField" onClick="if(finishFlag==0)sortList(1);" rowspan="2">
+</td>
+</tr>
+<tr>
+<td class="middleField" onClick="if(finishFlag==0)sortList(0);">
+모르겠다
+</td>
+</tr>
+</table><br><br>
+<div id="resultField" style="text-align:center;">
+    <p><font size="2" face="돋움"><span style="">아래에 하고 싶은 말을 적어주세요</font></p>
+    <p><font size="2" face="돋움">아래에 하고 싶은 말을 적어주세요</font></p>
+
+</div>
+<script type="text/javascript">
+<!--
+initList();
+showImage();
+//-->
+</script>
+
+</body>
+</html>
